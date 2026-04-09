@@ -1,0 +1,4 @@
+interface:
+  display_name: "Docu"
+  short_description: "Use repo-local AI continuity stacks and packs"
+  default_prompt: "Use $docu to initialize repo memory, inspect the working stack, and generate a compact pack when the next task needs a fuller handoff."

@@ -1,0 +1,48 @@
+{
+  "name": "orientation",
+  "task": "What should a fresh agent know before working in this repo?",
+  "docu": {
+    "maxItems": 10,
+    "reads": [
+      {
+        "path": "skills/docu/SKILL.md"
+      }
+    ]
+  },
+  "baseline": {
+    "reads": [
+      {
+        "path": "README.md"
+      },
+      {
+        "path": "package.json"
+      },
+      {
+        "path": "skills/docu/SKILL.md"
+      }
+    ]
+  },
+  "factChecks": [
+    {
+      "id": "project-purpose",
+      "description": "Both workflows should identify the repo purpose.",
+      "pattern": "AI context manager",
+      "mode": "substring",
+      "expectedIn": "both"
+    },
+    {
+      "id": "primary-command",
+      "description": "Both workflows should include the primary build command.",
+      "pattern": "npm run build",
+      "mode": "substring",
+      "expectedIn": "both"
+    },
+    {
+      "id": "docu-skill",
+      "description": "Both workflows should include the core docu pack workflow.",
+      "pattern": "docu pack --task",
+      "mode": "substring",
+      "expectedIn": "both"
+    }
+  ]
+}

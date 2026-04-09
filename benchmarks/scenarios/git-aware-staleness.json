@@ -1,0 +1,60 @@
+{
+  "name": "git-aware-staleness",
+  "task": "Audit how docu handles stale continuity using Git-aware provenance instead of extra maintenance commands.",
+  "docu": {
+    "maxItems": 10,
+    "reads": [
+      {
+        "path": "src/git.ts"
+      },
+      {
+        "path": "src/store.ts"
+      },
+      {
+        "path": "test/docu-tool.test.ts"
+      }
+    ]
+  },
+  "baseline": {
+    "reads": [
+      {
+        "path": "README.md"
+      },
+      {
+        "path": "skills/docu/SKILL.md"
+      },
+      {
+        "path": "src/git.ts"
+      },
+      {
+        "path": "src/store.ts"
+      },
+      {
+        "path": "test/docu-tool.test.ts"
+      }
+    ]
+  },
+  "factChecks": [
+    {
+      "id": "stale-full",
+      "description": "Both workflows should include the stale-full trust state.",
+      "pattern": "stale_full",
+      "mode": "substring",
+      "expectedIn": "both"
+    },
+    {
+      "id": "git-stale-reason",
+      "description": "Both workflows should include the Git-based stale reason.",
+      "pattern": "git_changed_source_path",
+      "mode": "substring",
+      "expectedIn": "both"
+    },
+    {
+      "id": "source-path-support",
+      "description": "Both workflows should include source-path provenance support.",
+      "pattern": "sourcePaths",
+      "mode": "substring",
+      "expectedIn": "both"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "name": "implementation-audit",
+  "task": "Audit how much docu actually helps versus reading the repo directly.",
+  "docu": {
+    "maxItems": 10,
+    "reads": [
+      {
+        "path": "docs/docu-audit.md"
+      },
+      {
+        "path": "src/store.ts"
+      },
+      {
+        "path": "src/cli.ts"
+      },
+      {
+        "path": "test/docu-tool.test.ts"
+      }
+    ]
+  },
+  "baseline": {
+    "reads": [
+      {
+        "path": "README.md"
+      },
+      {
+        "path": "package.json"
+      },
+      {
+        "path": "docs/docu-audit.md"
+      },
+      {
+        "path": "src/store.ts"
+      },
+      {
+        "path": "src/cli.ts"
+      },
+      {
+        "path": "test/docu-tool.test.ts"
+      }
+    ]
+  },
+  "factChecks": [
+    {
+      "id": "stale-context-risk",
+      "description": "Both workflows should reflect the stale continuity risk.",
+      "pattern": "stale compressed context",
+      "mode": "substring",
+      "expectedIn": "both"
+    },
+    {
+      "id": "lock-behavior-test",
+      "description": "Both workflows should include the lock-behavior test coverage.",
+      "pattern": "concurrent init commands wait instead of failing immediately with a lock error",
+      "mode": "substring",
+      "expectedIn": "both"
+    },
+    {
+      "id": "pack-ranking-code",
+      "description": "Both workflows should include the pack ranking implementation.",
+      "pattern": "function scoreEntry",
+      "mode": "substring",
+      "expectedIn": "both"
+    }
+  ]
+}

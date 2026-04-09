@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+entrypoint="${repo_root}/dist/src/bin/docu.js"
+
+if [[ ! -f "${entrypoint}" ]]; then
+  printf '%s\n' "docu is not built yet. Run \`npm run build\` first." >&2
+  exit 1
+fi
+
+exec node "${entrypoint}" "$@"

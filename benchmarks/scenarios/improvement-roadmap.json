@@ -1,0 +1,60 @@
+{
+  "name": "improvement-roadmap",
+  "task": "What are the next steps for improving the docu tool in this repo?",
+  "docu": {
+    "maxItems": 10,
+    "reads": [
+      {
+        "path": "skills/docu/references/shortcomings.md"
+      },
+      {
+        "path": "src/cli.ts"
+      },
+      {
+        "path": "src/store.ts"
+      }
+    ]
+  },
+  "baseline": {
+    "reads": [
+      {
+        "path": "README.md"
+      },
+      {
+        "path": "skills/docu/SKILL.md"
+      },
+      {
+        "path": "skills/docu/references/shortcomings.md"
+      },
+      {
+        "path": "src/cli.ts"
+      },
+      {
+        "path": "src/store.ts"
+      }
+    ]
+  },
+  "factChecks": [
+    {
+      "id": "mutable-context",
+      "description": "Both workflows should surface the need for editable stored context.",
+      "pattern": "edit or delete entries",
+      "mode": "substring",
+      "expectedIn": "both"
+    },
+    {
+      "id": "task-scoping",
+      "description": "Both workflows should mention task or branch scoping as future work.",
+      "pattern": "task or branch scoping",
+      "mode": "substring",
+      "expectedIn": "both"
+    },
+    {
+      "id": "heuristic-retrieval",
+      "description": "Both workflows should include the heuristic retrieval implementation context.",
+      "pattern": "function scoreEntry",
+      "mode": "substring",
+      "expectedIn": "both"
+    }
+  ]
+}
